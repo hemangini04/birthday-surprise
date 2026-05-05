@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+html, body {
+  margin:0;
+  padding:0;
+  height:100%;
+  overflow:hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at bottom,#0c1d3f 0%,#000 100%);
+  color:white;
+}
+
+/* stars */
+.stars {
+  position:fixed;
+  width:100%;
+  height:100%;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px,#fff,transparent),
+    radial-gradient(2px 2px at 200px 150px,#fff,transparent),
+    radial-gradient(1px 1px at 400px 300px,#fff,transparent);
+  animation: move 60s linear infinite;
+  opacity:0.5;
+}
+@keyframes move {
+  from {transform: translateY(0);}
+  to {transform: translateY(-100%);}
+}
+
+/* layout */
+.screen {
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+}
+
+.hidden { display:none; }
+
+button {
+  padding:12px 20px;
+  border:none;
+  border-radius:25px;
+  background:white;
+  color:#0b1d3a;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+/* message */
+.message-area {
+  height:100vh;
+  overflow-y:auto;
+  padding:20px;
+  scrollbar-width:none;
+}
+.message-area::-webkit-scrollbar { display:none; }
+
+.card {
+  background:rgba(255,255,255,0.1);
+  padding:15px;
+  margin:10px 0;
+  border-radius:15px;
+  line-height:1.6;
+}
+
+.highlight {
+  background:linear-gradient(45deg,#ff4d6d,#ff99ac);
+}
+
+/* floating hearts */
+.heart {
+  position:fixed;
+  bottom:-20px;
+  font-size:16px;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- FRONT -->
+<div class="screen" id="front">
+  <h1>🎉 Happy Birthday My Love ❤️</h1>
+  <p>Tap for your surprise ✨</p>
+  <button onclick="openMessage()">Open 💖</button>
+</div>
+
+<!-- MESSAGE -->
+<div class="screen hidden" id="message">
+  <div class="message-area">
+
+    <h2>For You, Atharva ❤️</h2>
+
+    <div class="card">Happy Birthday, my love ❤️</div>
+
+    <div class="card">Today doesn’t feel complete… because you’re not here with me, and there’s a part of me that quietly misses you.</div>
+
+    <div class="card">I miss you more than I can explain… I wish I could hold your hand right now.</div>
+
+    <div class="card">You changed my life so gently… you became my peace, my comfort, my home.</div>
+
+    <div class="card">I feel so grateful you exist… and thankful to your mom for bringing you into my life.</div>
+
+    <div class="card">I’m sorry if I ever hurt you… I just love you so deeply.</div>
+
+    <div class="card">I wish I could take all your pain… just to see you smile.</div>
+
+    <div class="card">I’ve dreamed of our family, our home, our future.</div>
+
+    <div class="card">I want my last breath in your arms… that’s where I feel safe.</div>
+
+    <div class="card">You are my last 7 minutes… my forever feeling.</div>
+
+    <div class="card highlight">Happy Birthday Atharva 💖<br>I love you endlessly… always have, always will.</div>
+
+    <br>
+    <button onclick="goBack()">Back</button>
+
+  </div>
+</div>
+
+<script>
+
+/* switch pages */
+function openMessage(){
+  document.getElementById("front").classList.add("hidden");
+  document.getElementById("message").classList.remove("hidden");
+}
+
+function goBack(){
+  document.getElementById("message").classList.add("hidden");
+  document.getElementById("front").classList.remove("hidden");
+}
+
+/* floating hearts always */
+function createHeart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*window.innerWidth+"px";
+  h.style.fontSize=(Math.random()*10+14)+"px";
+
+  document.body.appendChild(h);
+
+  let duration=4000+Math.random()*2000;
+
+  h.animate([
+    {transform:"translateY(0)",opacity:1},
+    {transform:"translateY(-120vh)",opacity:0}
+  ],{
+    duration:duration,
+    easing:"ease-out"
+  });
+
+  setTimeout(()=>h.remove(),duration);
+}
+
+setInterval(createHeart,350);
+
+/* fireworks on tap */
+document.addEventListener("click",(e)=>{
+  for(let i=0;i<8;i++){
+    let spark=document.createElement("div");
+    spark.style.position="fixed";
+    spark.style.width="4px";
+    spark.style.height="4px";
+    spark.style.background="white";
+    spark.style.left=e.clientX+"px";
+    spark.style.top=e.clientY+"px";
+
+    document.body.appendChild(spark);
+
+    let x=(Math.random()-0.5)*100;
+    let y=(Math.random()-0.5)*100;
+
+    spark.animate([
+      {transform:"translate(0,0)",opacity:1},
+      {transform:`translate(${x}px,${y}px)`,opacity:0}
+    ],{duration:600});
+
+    setTimeout(()=>spark.remove(),600);
+  }
+});
+
+</script>
+
+</body>
+</html>
